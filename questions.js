@@ -3,7 +3,7 @@ const QUESTIONS=[
     "id": 1,
     "section": "TH-01",
     "topic": "lsb_release -a",
-    "question": "Ubuntu đang chạy bản phân phối và phiên bản nào? Chọn lệnh hiển thị thông tin đó.",
+    "question": "Muốn xem tên và phiên bản bản phân phối Ubuntu đang chạy, dùng lệnh nào?",
     "options": [
       "apt show tree",
       "lsb_release -a",
