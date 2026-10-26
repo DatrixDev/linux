@@ -1,6 +1,6 @@
 // Run in browser console after questions.js loads, or with Node: node validate-questions.js
 (function(){
-  const data=typeof QUESTIONS!=='undefined'?QUESTIONS:(typeof module!=='undefined'?require('./questions.js'):null);
+  const data=typeof QUESTIONS!=='undefined'?QUESTIONS:(()=>{const fs=require('fs'),vm=require('vm');return vm.runInNewContext(fs.readFileSync(__dirname+'/questions.js','utf8')+'\nQUESTIONS')})();
   if(!Array.isArray(data))throw Error('Question bank unavailable');
   const errors=[],ids=new Set(),texts=new Set();
   if(data.length!==200)errors.push('Expected 200 questions, got '+data.length);
